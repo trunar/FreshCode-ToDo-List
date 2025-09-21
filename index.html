@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ToDo List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="wrap" role="main" aria-labelledby="title">
+        <header>
+            <div>
+                <h1 id="title">ToDo List</h1>
+                <div class="subtitle">Додавайте, відмічайте як виконано та видаляйте завдання – усе зберігається в браузері.</div>
+            </div>
+            <div class="meta" aria-hidden="true">LocalStorage</div>
+        </header>
+
+        <section aria-label="Форма додавання">
+            <form id="todo-form" class="input-row" autocomplete="off">
+                <label for="todo-input" class="visually-hidden">Нове завдання</label>
+                <input id="todo-input" type="text" placeholder="Нове завдання..." maxlength="200" required />
+                <button id="add-btn" class="add-btn" type="submit" aria-label="Додати завдання">Додати</button>
+            </form>
+        </section>
+
+        <section aria-label="Список завдань">
+            <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+            <div id="empty" class="meta">Список порожній. Додайте перше завдання.</div>
+        </section>
+
+        <footer class="controls" aria-label="Керування списком">
+            <div class="count" id="count">0 завдань</div>
+            <div>
+                <button id="clear-done" class="clear-done" type="button">Видалити виконані</button>
+                <button id="clear-all" class="clear-done" type="button">Видалити всі</button>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

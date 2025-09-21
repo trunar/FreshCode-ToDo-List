@@ -1,0 +1,168 @@
+:root{
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --success: #10b981;
+    --danger: #ef4444;
+    --shadow: 0 6px 18px rgba(16,24,40,0.06);
+    --radius: 10px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+html,body{
+    height:100%;
+    margin:0;
+    background: linear-gradient(180deg, #f4f6fb 0%, var(--bg) 100%);
+    color:#0f172a;
+}
+
+.wrap{
+    max-width:720px;
+    margin:48px auto;
+    padding:28px;
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+}
+
+header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:18px;
+}
+h1{
+    font-size:20px;
+    margin:0;
+}
+.subtitle{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.input-row{
+    display:flex;
+    gap:8px;
+    margin-bottom:18px;
+}
+input[type="text"]{
+    flex:1;
+    padding:12px 14px;
+    border:1px solid #e6e9ef;
+    border-radius:8px;
+    font-size:15px;
+    outline:none;
+}
+input[type="text"]:focus{
+    box-shadow:0 0 0 4px rgba(37,99,235,0.08);
+    border-color:var(--accent);
+}
+button.add-btn{
+    padding:0 14px;
+    border:none;
+    background:var(--accent);
+    color:#fff;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+}
+button.add-btn:disabled{
+    opacity:0.55;
+    cursor:not-allowed;
+}
+
+ul.todo-list{
+    list-style:none;
+    padding:0;
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+li.item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #eef2ff;
+    background:linear-gradient(180deg,#fff 0%, #fbfdff 100%);
+}
+label.checkbox{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    user-select:none;
+    flex:1;
+}
+input[type="checkbox"]{
+    width:18px;
+    height:18px;
+    accent-color:var(--accent);
+    cursor:pointer;
+}
+.title{
+    font-size:15px;
+    color: #0f172a;
+    word-break:break-word;
+}
+.title.completed{
+    text-decoration:line-through;
+    color:var(--muted);
+    opacity:0.85;
+}
+section[aria-label="Список завдань"]{
+    margin-top:6px;
+}
+.meta{
+    color:var(--muted);
+    font-size:12px;
+}
+.meta#empty{
+    margin-top:12px;
+    display:none;
+}
+button.delete-btn{
+    background:transparent;
+    border:none;
+    color:var(--danger);
+    cursor:pointer;
+    font-weight:700;
+    padding:6px 8px;
+    border-radius:6px;
+}
+
+footer.controls{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:14px;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.count{
+    color:var(--muted);
+    font-size:13px;
+}
+.clear-div{
+    display:flex;
+    gap:8px;
+}
+.clear-done{
+    background:transparent;
+    border:1px solid #e6e9ef;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:13px;
+}
+
+@media (max-width:520px){
+    .wrap{ margin:20px; padding:16px; }
+    .input-row{ flex-direction:column; }
+    button.add-btn{ width:100%; min-height: 2em; }
+    header{ flex-direction:column; align-items:flex-start; gap:6px; }
+}
